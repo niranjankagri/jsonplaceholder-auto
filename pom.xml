@@ -16,6 +16,8 @@
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<maven.compiler.release>17</maven.compiler.release>
 		<log4j.version>2.26.1</log4j.version>
+		<!-- rest-assured and its JSON path engine must have the same version -->
+		<rest-assured.version>7.0.0</rest-assured.version>
 		<!-- TestNG suite run by `mvn test`; override with -DsuiteXmlFiles=other.xml -->
 		<suiteXmlFiles>smoke-testng.xml</suiteXmlFiles>
 	</properties>
@@ -27,11 +29,17 @@
 			<artifactId>testng</artifactId>
 			<version>7.12.0</version>
 		</dependency>
-		<!-- HTTP client for sending API requests (brings Groovy for JSON paths) -->
+		<!-- HTTP client for sending API requests -->
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
-			<version>6.3.0</version>
+			<version>${rest-assured.version}</version>
+		</dependency>
+		<!-- JSON paths on response bodies (response.jsonPath(), Groovy GPath). Optional in REST Assured 7, so declared here -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>json-path-gpath</artifactId>
+			<version>${rest-assured.version}</version>
 		</dependency>
 		<!-- Matchers used to validate response bodies -->
 		<dependency>
