@@ -1,5 +1,6 @@
 package com.typicode.apitests;
 
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.not;
@@ -27,6 +28,7 @@ public class APITest extends AbstractBaseTest {
 			.fetchAllUsers()
 			.printResponse()
 			.verify().responseCode(StatusCode.OK, "Fetching User Details")
+			.verify().responseBody("id", not(empty()), "At least one user should be returned")
 			.verify().responseBodySafely("id", everyItem(not(emptyOrNullString())), "User ID should not be null or empty");
 		throwAssertionOnFailure();
 	}

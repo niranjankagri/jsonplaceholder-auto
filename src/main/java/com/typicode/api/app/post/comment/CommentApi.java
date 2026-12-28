@@ -1,5 +1,6 @@
 package com.typicode.api.app.post.comment;
 
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.matchesPattern;
@@ -38,6 +39,7 @@ public class CommentApi {
 	/**
 	 * All the comments on specified posts, one request per post (GET /comments?postId=...).
 	 * Checks the status code, that every comment has an id and that every comment belongs to the post.
+	 * A post without comments fails the test immediately: no email of that post would be checked.
 	 * @param posts : {@link Post}
 	 * @return : All the {@link Comment} related to {@link Post} as provided
 	 */
@@ -48,6 +50,7 @@ public class CommentApi {
 			Comment[] commentOnPost = (Comment[])this.apiUser
 														.requestGet()
 														.verify().responseCode(StatusCode.OK, "Getting all comments on post")
+														.verify().responseBody("id", not(empty()), "Post " + post.getId() + " should have at least one comment")
 														.verify().responseBodySafely("id", everyItem(not(emptyOrNullString())), "Every comment should have Id")
 														.verify().responseBodySafely("postId", everyItem(is(post.getId())), "Every comment should have postId as " + post.getId())
 														.getResponse().getResponseBody(new Comment[]{});

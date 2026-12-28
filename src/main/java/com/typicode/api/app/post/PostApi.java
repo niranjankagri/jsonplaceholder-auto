@@ -1,5 +1,6 @@
 package com.typicode.api.app.post;
 
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.not;
@@ -35,6 +36,7 @@ public class PostApi {
 	/**
 	 * Search for all the posts created by specified User (GET /posts?userId=...).
 	 * Checks the status code, that every post has an id and that every post belongs to the user.
+	 * No posts at all fails the test immediately: the checks on "every" post are also true for an empty list.
 	 * @param user : {@link User}
 	 * @return : List of {@link Post} from {@link User}
 	 */
@@ -43,6 +45,7 @@ public class PostApi {
 		Post[] posts = (Post[])this.apiUser
 						.requestGet()
 						.verify().responseCode(StatusCode.OK, "Fetches all the posts created by user")
+						.verify().responseBody("id", not(empty()), "User " + user.getId() + " should have at least one post")
 						.verify().responseBodySafely("id", everyItem(not(emptyOrNullString())), "Every post should have Id")
 						.verify().responseBodySafely("userId", everyItem(is(user.getId())), "Every post should have userId as " + user.getId())
 						.getResponse().getResponseBody(new Post[]{});

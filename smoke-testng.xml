@@ -8,4 +8,10 @@
       <class name="com.typicode.apitests.Task"/>
     </classes>
   </test> <!-- Test -->
+  <test name="Framework Tests">
+    <classes>
+      <!-- No internet needed: an empty answer must fail the scenario above, not pass it -->
+      <class name="com.typicode.apitests.EmptyListTest"/>
+    </classes>
+  </test>
 </suite> <!-- Suite -->

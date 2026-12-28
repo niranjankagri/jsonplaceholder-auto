@@ -58,7 +58,8 @@ jsonplaceholder-auto
         ├── AbstractBaseTest           Parent class of all tests (registers the report listener)
         └── apitests
             ├── Task                   User → posts → comments → email format
-            └── APITest                Fetch all users (not in the smoke suite)
+            ├── APITest                Fetch all users (not in the smoke suite)
+            └── EmptyListTest          Checks the framework: an empty list fails the scenario (local server)
 ```
 
 ## How it works
@@ -81,13 +82,17 @@ throwAssertionOnFailure();
 
 `responseBodySafely` uses a soft assertion, so a test keeps running and collects every failure. `throwAssertionOnFailure()` at the end of a test reports them all and resets the soft assertions.
 
+### An empty list is a failure
+
+"Every post has an id" is also true when there are no posts, so an API that suddenly answers `[]` would let the scenario pass without checking a single email. `PostApi` and `CommentApi` therefore first check that the list is not empty. `EmptyListTest` proves it against a small local server, because the real API does not answer like that. It is part of the smoke suite and has no case ID: it tests the framework, not the API.
+
 ### Test scenario TC-201: `Task.tc201_validateEmailFormatInCommentsOfSearchedUser`
 
 Both test cases (TC-201, and TC-202 in `APITest`) are written out for a manual run in [docs/manual-test-cases.md](docs/manual-test-cases.md). Test methods start with their case ID (`tc201_...`).
 
 1. Search for the user Samantha (`GET /users?username=Samantha`) and check the status code, id and username.
-2. Get all posts written by that user (`GET /posts?userId={id}`) and check each post's id and userId.
-3. Get all comments on each post (`GET /comments?postId={id}`) and check each comment's id and postId.
+2. Get all posts written by that user (`GET /posts?userId={id}`) and check each post's id and userId. No posts at all fails the test.
+3. Get all comments on each post (`GET /comments?postId={id}`) and check each comment's id and postId. A post without comments fails the test.
 4. Check every comment's email against `^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$`. Soft assertions collect all failures, so one run reports every badly formatted email.
 
 ## Prerequisites
