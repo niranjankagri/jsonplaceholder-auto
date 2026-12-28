@@ -25,13 +25,13 @@ so a failure in the report leads straight to the case below.
 | # | Step | Expected result |
 |---|---|---|
 | 1 | `GET /users?username=Samantha` | `200`; one user; note the `id` (e.g. `3`) |
-| 2 | `GET /posts?userId=<id>` | `200`; the user's posts |
-| 3 | For each post `GET /posts/<post id>/comments` (or `/comments?postId=<post id>`) | `200` each; the comments |
+| 2 | `GET /posts?userId=<id>` | `200`; the user's posts, at least one |
+| 3 | For each post `GET /posts/<post id>/comments` (or `/comments?postId=<post id>`) | `200` each; at least one comment per post |
 | 4 | Check every comment's `email` against the pattern above | All valid. Note **every** invalid address with its comment id before failing the case |
 
 ### TC-202 All users are returned, each with an id
 
 | # | Step | Expected result |
 |---|---|---|
-| 1 | `GET /users` | `200` |
+| 1 | `GET /users` | `200`; at least one user |
 | 2 | Check each user | Every user has a non-empty `id` |
