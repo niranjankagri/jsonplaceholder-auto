@@ -17,7 +17,7 @@
 		<maven.compiler.release>17</maven.compiler.release>
 		<log4j.version>2.26.1</log4j.version>
 		<!-- rest-assured and its JSON path engine must have the same version -->
-		<rest-assured.version>7.0.0</rest-assured.version>
+		<rest-assured.version>7.0.1</rest-assured.version>
 		<!-- TestNG suite run by `mvn test`; override with -DsuiteXmlFiles=other.xml -->
 		<suiteXmlFiles>smoke-testng.xml</suiteXmlFiles>
 	</properties>
@@ -27,7 +27,7 @@
 		<dependency>
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
-			<version>7.12.0</version>
+			<version>7.13.0</version>
 		</dependency>
 		<!-- HTTP client for sending API requests -->
 		<dependency>
